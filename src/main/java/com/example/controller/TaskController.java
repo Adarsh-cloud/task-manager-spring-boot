@@ -3,6 +3,7 @@ package com.example.controller;
 import com.example.model.TaskDTO;
 import com.example.service.TaskService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -19,7 +20,7 @@ public class TaskController {
     Logger logger = Logger.getLogger(TaskController.class.getName());
 
     @Autowired
-    public TaskController(TaskService taskService) {
+    public TaskController(@Qualifier("taskServiceImpl2") TaskService taskService) {
         this.taskService = taskService;
     }
 
